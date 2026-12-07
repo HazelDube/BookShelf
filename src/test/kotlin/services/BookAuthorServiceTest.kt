@@ -78,4 +78,6 @@ class BookAuthorServiceTest {
         assertTrue(links.removeLink(1, 1))
         assertEquals(0, links.authorsForBook(1).size)
     }
-}
+
+    }
+

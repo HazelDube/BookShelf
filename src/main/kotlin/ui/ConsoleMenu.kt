@@ -8,6 +8,9 @@ import utils.UserInput
 import models.Author
 import services.ReportService
 import utils.ValidateInput
+import models.LibraryData
+import persistence.JSONSerializer
+import java.io.File
 
 class ConsoleMenu {
 
@@ -15,6 +18,7 @@ class ConsoleMenu {
     private val authors = AuthorService()
     private val links = BookAuthorService(books, authors)
     private val reports = ReportService(books, authors)
+    private val serializer = JSONSerializer(File("library.json"))
 
     fun run() {
         do {
@@ -46,7 +50,8 @@ class ConsoleMenu {
                 5 -> showReports()
                 6 -> favouritesMenu()
                 7 -> recommendBook()
-                in 8..9 -> println("Feature coming soon.")
+                8 -> saveLibrary()
+                9 -> loadLibrary()
                 0 -> println("Thank you for using BookShelf!")
                 else -> println("Invalid menu option.")
             }
@@ -500,6 +505,37 @@ class ConsoleMenu {
 
         println("\n===== TOP RATED BOOKS =====")
         displayBooks(reports.topRatedBooks())
+    }
+
+    private fun saveLibrary() {
+        try {
+            val data = LibraryData(
+                books = books.listAllBooks(),
+                authors = authors.listAllAuthors(),
+                links = links.listAllLinks()
+            )
+
+            serializer.write(data)
+            println("Library saved successfully.")
+
+        } catch (e: Exception) {
+            println("Unable to save library: ${e.message}")
+        }
+    }
+
+    private fun loadLibrary() {
+        try {
+            val data = serializer.read(LibraryData::class.java)
+
+            books.loadBooks(data.books)
+            authors.loadAuthors(data.authors)
+            links.loadLinks(data.links)
+
+            println("Library loaded successfully.")
+
+        } catch (e: Exception) {
+            println("Unable to load library: ${e.message}")
+        }
     }
 
 

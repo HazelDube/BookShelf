@@ -57,4 +57,11 @@ fun deleteAuthor(id: Int): Boolean {
             it.name.contains(name, ignoreCase = true)
         }
     }
+
+    fun loadAuthors(savedAuthors: List<Author>) {
+        authors.clear()
+        authors.addAll(savedAuthors)
+
+        nextId = (authors.maxOfOrNull { it.id } ?: 0) + 1
+    }
 }

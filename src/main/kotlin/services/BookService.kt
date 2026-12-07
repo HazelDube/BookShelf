@@ -124,4 +124,12 @@ class BookService {
     fun recommendBook(): Book? {
         return filterByStatus("To Read").randomOrNull()
     }
-}
+    fun loadBooks(savedBooks: List<Book>) {
+        books.clear()
+        books.addAll(savedBooks)
+
+        nextId = (books.maxOfOrNull { it.id } ?: 0) + 1
+    }
+
+
+    }
