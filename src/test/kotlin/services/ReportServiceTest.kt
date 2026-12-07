@@ -1,12 +1,11 @@
 package services
 
-import models.Book
 import models.Author
+import models.Book
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class ReportServiceTest {
-
     private val books = BookService()
     private val authors = AuthorService()
     private val reports = ReportService(books, authors)
@@ -27,31 +26,37 @@ class ReportServiceTest {
 
     @Test
     fun countCompletedBooks() {
-        books.addBook(Book(
-            title = "The Hobbit",
-            readingStatus = "Completed"
-        ))
+        books.addBook(
+            Book(
+                title = "The Hobbit",
+                readingStatus = "Completed",
+            ),
+        )
 
         assertEquals(1, reports.completedBooks())
     }
 
     @Test
     fun calculatePagesRead() {
-        books.addBook(Book(
-            title = "The Hobbit",
-            pageCount = 310,
-            readingStatus = "Completed"
-        ))
+        books.addBook(
+            Book(
+                title = "The Hobbit",
+                pageCount = 310,
+                readingStatus = "Completed",
+            ),
+        )
 
         assertEquals(310, reports.totalPagesRead())
     }
 
     @Test
     fun calculateCompletionPercentage() {
-        books.addBook(Book(
-            title = "The Hobbit",
-            readingStatus = "Completed"
-        ))
+        books.addBook(
+            Book(
+                title = "The Hobbit",
+                readingStatus = "Completed",
+            ),
+        )
 
         books.addBook(Book(title = "1984"))
 

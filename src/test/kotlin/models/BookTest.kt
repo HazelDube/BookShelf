@@ -4,33 +4,30 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 
 class BookTest {
+    @Test
+    fun defaultReadingStatusIsToRead() {
+        val book = Book()
 
+        assertEquals("To Read", book.readingStatus)
+    }
 
-@Test
-fun defaultReadingStatusIsToRead() {
-    val book = Book()
+    @Test
+    fun defaultRatingIsZero() {
+        val book = Book()
+        assertEquals(0, book.rating)
+    }
 
-    assertEquals("To Read", book.readingStatus)
-}
+    @Test
+    fun bookIsNotFavouriteByDefault() {
+        val book = Book()
 
-@Test
-fun defaultRatingIsZero() {
-    val book = Book()
-    assertEquals(0, book.rating)
-}
+        assertFalse(book.isFavourite)
+    }
 
-@Test
-fun bookIsNotFavouriteByDefault() {
-    val book = Book()
+    @Test
+    fun bookStoresCorrectTitle() {
+        val book = Book(title = "The Hobbit")
 
-    assertFalse(book.isFavourite)
-}
-
-
-@Test
-fun bookStoresCorrectTitle() {
-    val book = Book( title = "The Hobbit")
-
-    assertEquals("The Hobbit", book.title)
-}
+        assertEquals("The Hobbit", book.title)
+    }
 }

@@ -1,11 +1,10 @@
 package utils
 
 import kotlin.test.Test
-import kotlin.test.assertTrue
 import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class ValidateInputTest {
-
     @Test
     fun validReadingStatus() {
         assertTrue(ValidateInput.isValidReadingStatus("Reading"))
