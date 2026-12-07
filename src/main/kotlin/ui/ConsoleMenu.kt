@@ -6,12 +6,15 @@ import services.AuthorService
 import services.BookAuthorService
 import utils.UserInput
 import models.Author
+import services.ReportService
+import utils.ValidateInput
 
 class ConsoleMenu {
 
     private val books = BookService()
     private val authors = AuthorService()
     private val links = BookAuthorService(books, authors)
+    private val reports = ReportService(books, authors)
 
     fun run() {
         do {
@@ -39,7 +42,11 @@ class ConsoleMenu {
                 1 -> bookMenu()
                 2 -> authorMenu()
                 3 -> relationshipMenu()
-                in 4..9 -> println("Feature coming soon.")
+                4 -> searchMenu()
+                5 -> showReports()
+                6 -> favouritesMenu()
+                7 -> recommendBook()
+                in 8..9 -> println("Feature coming soon.")
                 0 -> println("Thank you for using BookShelf!")
                 else -> println("Invalid menu option.")
             }
@@ -54,6 +61,8 @@ class ConsoleMenu {
                 2. List Books
                 3. Update Book
                 4. Delete Book
+                5. Update Reading Status
+                6.Rate Book
                 0. Back
             """.trimIndent())
 
@@ -64,6 +73,8 @@ class ConsoleMenu {
                 2 -> listBooks()
                 3 -> updateBook()
                 4 -> deleteBook()
+                5 -> updateReadingStatus()
+                6 -> rateBook()
                 0 -> println("Returning to main menu.")
                 else -> println("Invalid option.")
             }
@@ -73,8 +84,19 @@ class ConsoleMenu {
     private fun readBookDetails(): Book {
         val title = UserInput.readString("Title: ")
         val genre = UserInput.readString("Genre: ")
-        val year = UserInput.readInt("Publication year: ")
-        val pages = UserInput.readInt("Number of pages: ")
+        var year = UserInput.readInt("Publication year: ")
+
+        while (!ValidateInput.isValidYear(year)) {
+            println("Invalid publication year.")
+            year = UserInput.readInt("Publication year: ")
+        }
+
+        var pages = UserInput.readInt("Number of pages: ")
+
+        while (!ValidateInput.isValidPageCount(pages)) {
+            println("Page count must be greater than zero.")
+            pages = UserInput.readInt("Number of pages: ")
+        }
 
         return Book(
             title = title,
@@ -93,13 +115,7 @@ class ConsoleMenu {
     }
 
     private fun listBooks() {
-        if (books.numberOfBooks() == 0) {
-            println("No books in your library.")
-        } else {
-            books.listAllBooks().forEach {
-                println("${it.id}. ${it.title} | ${it.genre} | ${it.readingStatus}")
-            }
-        }
+        displayBooks(books.listAllBooks())
     }
 
     private fun updateBook() {
@@ -336,4 +352,155 @@ class ConsoleMenu {
             }
         }
     }
+    private fun searchMenu() {
+        do {
+            println("""
+            ===== SEARCH AND FILTER =====
+            1. Search Books by Title
+            2. Search Authors by Name
+            3. Filter Books by Genre
+            4. Filter Books by Reading Status
+            0. Back
+        """.trimIndent())
+
+            val option = UserInput.readInt("Enter option: ")
+
+            when (option) {
+                1 -> {
+                    val title = UserInput.readString("Enter title: ")
+                    displayBooks(books.searchByTitle(title))
+                }
+
+                2 -> {
+                    val name = UserInput.readString("Enter name: ")
+                    val result = authors.searchByName(name)
+
+                    if (result.isEmpty()) {
+                        println("No matching authors found.")
+                    } else {
+                        result.forEach {
+                            println("${it.id}. ${it.name}")
+                        }
+                    }
+                }
+
+                3 -> {
+                    val genre = UserInput.readString("Enter genre: ")
+                    displayBooks(books.filterByGenre(genre))
+                }
+
+                4 -> {
+                    println("To Read, Reading, Completed")
+                    val status = UserInput.readString("Enter status: ")
+                    displayBooks(books.filterByStatus(status))
+                }
+
+                0 -> println("Returning to main menu.")
+                else -> println("Invalid option.")
+            }
+        } while (option != 0)
+    }
+
+    private fun displayBooks(result: List<Book>) {
+        if (result.isEmpty()) {
+            println("No books found.")
+        } else {
+            result.forEach {
+                println("${it.id}. ${it.title} | ${it.genre} | ${it.readingStatus} | Rating: ${it.rating}/5")
+            }
+        }
+    }
+    private fun updateReadingStatus() {
+        listBooks()
+        val id = UserInput.readInt("Enter book ID: ")
+
+        println("Available statuses: To Read, Reading, Completed")
+
+        val status = UserInput.readString("Enter status: ")
+
+        if (books.updateReadingStatus(id, status)) {
+            println("Reading status updated successfully.")
+        } else {
+            println("Invalid book ID or reading status.")
+        }
+    }
+
+    private fun rateBook() {
+        listBooks()
+        val id = UserInput.readInt("Enter book ID: ")
+        val rating = UserInput.readInt("Enter rating (1-5, or 0 to remove): ")
+
+        if (books.rateBook(id, rating)) {
+            println("Rating updated successfully.")
+        } else {
+            println("Invalid book ID or rating.")
+        }
+    }
+
+    private fun favouritesMenu() {
+        do {
+            println("""
+            ===== FAVOURITE BOOKS =====
+            1. View Favourites
+            2. Add or Remove Favourite
+            0. Back
+        """.trimIndent())
+
+            val option = UserInput.readInt("Enter option: ")
+
+            when (option) {
+                1 -> displayBooks(books.listFavourites())
+
+                2 -> {
+                    listBooks()
+                    val id = UserInput.readInt("Enter book ID: ")
+
+                    if (books.toggleFavourite(id)) {
+                        println("Favourite status updated.")
+                    } else {
+                        println("Book not found.")
+                    }
+                }
+
+                0 -> println("Returning to main menu.")
+                else -> println("Invalid option.")
+            }
+        } while (option != 0)
+    }
+    private fun recommendBook() {
+        val book = books.recommendBook()
+
+        if (book == null) {
+            println("No unread books available.")
+        } else {
+            println("===== YOUR NEXT READ =====")
+            println("Recommended book: ${book.title}")
+            println("Genre: ${book.genre}")
+            println("Pages: ${book.pageCount}")
+        }
+    }
+
+    private fun showReports() {
+        println("===== LIBRARY STATISTICS =====")
+        println("Total books: ${reports.totalBooks()}")
+        println("Total authors: ${reports.totalAuthors()}")
+        println("Completed books: ${reports.completedBooks()}")
+        println("Currently reading: ${reports.currentlyReading()}")
+        println("Unread books: ${reports.unreadBooks()}")
+        println("Total pages read: ${reports.totalPagesRead()}")
+
+        println("Completion: %.1f%%".format(reports.completionPercentage()))
+        println("Average rating: %.1f/5".format(reports.averageRating()))
+
+        println("\n===== BOOKS BY GENRE =====")
+
+        reports.booksByGenre().forEach { (genre, count) ->
+            println("$genre: $count")
+        }
+
+        println("\n===== TOP RATED BOOKS =====")
+        displayBooks(reports.topRatedBooks())
+    }
+
+
 }
