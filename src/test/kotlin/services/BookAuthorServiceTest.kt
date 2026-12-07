@@ -1,14 +1,13 @@
 package services
 
-import models.Book
 import models.Author
+import models.Book
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class BookAuthorServiceTest {
-
     private val books = BookService()
     private val authors = AuthorService()
     private val links = BookAuthorService(books, authors)
@@ -78,6 +77,4 @@ class BookAuthorServiceTest {
         assertTrue(links.removeLink(1, 1))
         assertEquals(0, links.authorsForBook(1).size)
     }
-
-    }
-
+}

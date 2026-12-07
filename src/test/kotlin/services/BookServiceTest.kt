@@ -3,13 +3,11 @@ package services
 import models.Book
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class BookServiceTest {
-
-
     @Test
     fun addBookSuccessfully() {
         val service = BookService()
@@ -21,11 +19,9 @@ class BookServiceTest {
 
     @Test
     fun newLibraryIsEmpty() {
-        val service = BookService ()
+        val service = BookService()
 
         assertEquals(0, service.numberOfBooks())
-
-
     }
 
     @Test
@@ -58,7 +54,8 @@ class BookServiceTest {
         val service = BookService()
 
         assertNull(service.findBook(99))
-}
+    }
+
     @Test
     fun updateBookSuccesfully() {
         val service = BookService()
@@ -67,6 +64,7 @@ class BookServiceTest {
         assertTrue(service.updateBook(1, Book(title = "The Great Gatsby")))
         assertEquals("The Great Gatsby", service.findBook(1)?.title)
     }
+
     @Test
     fun deleteBookSuccessfully() {
         val service = BookService()

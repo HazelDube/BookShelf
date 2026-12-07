@@ -4,12 +4,10 @@ import models.Book
 import utils.ValidateInput
 
 class BookService {
+    private val books = ArrayList<Book>()
+    private var nextId = 1
 
-  private val books = ArrayList<Book>()
-  private var nextId = 1
-
-
-  //add a new book to the library
+    // add a new book to the library
 
     fun addBook(book: Book): Boolean {
         if (book.title.isBlank()) {
@@ -19,23 +17,20 @@ class BookService {
         return books.add(book)
     }
 
-    //return the total number of books
-    fun numberOfBooks(): Int {
-        return books.size
-    }
+    // return the total number of books
+    fun numberOfBooks(): Int = books.size
 
-    //list all books
-    fun listAllBooks() : List<Book> {
-        return books.toList()
-    }
+    // list all books
+    fun listAllBooks(): List<Book> = books.toList()
 
-    //find a book using its ID
-    fun findBook(id: Int): Book? {
-        return books.find { it.id == id}
-    }
+    // find a book using its ID
+    fun findBook(id: Int): Book? = books.find { it.id == id }
 
-    //Update an existing book
-    fun updateBook(id: Int, updatedBook: Book): Boolean {
+    // Update an existing book
+    fun updateBook(
+        id: Int,
+        updatedBook: Book,
+    ): Boolean {
         val book = findBook(id) ?: return false
 
         if (updatedBook.title.isBlank()) {
@@ -52,51 +47,55 @@ class BookService {
 
         return true
     }
-    //Delete a book using its ID
+
+    // Delete a book using its ID
     fun deleteBook(id: Int): Boolean {
         val book = findBook(id) ?: return false
         return books.remove(book)
-
     }
 
     // Search for books by title
-    fun searchByTitle(title: String): List<Book> {
-        return books.filter {
+    fun searchByTitle(title: String): List<Book> =
+        books.filter {
             it.title.contains(title, ignoreCase = true)
         }
-    }
 
     // Filter books by genre
-    fun filterByGenre(genre: String): List<Book> {
-        return books.filter {
+    fun filterByGenre(genre: String): List<Book> =
+        books.filter {
             it.genre.equals(genre, ignoreCase = true)
         }
-    }
 
     // Filter books by reading status
-    fun filterByStatus(status: String): List<Book> {
-        return books.filter {
+    fun filterByStatus(status: String): List<Book> =
+        books.filter {
             it.readingStatus.equals(status, ignoreCase = true)
         }
-    }
 
     // Update reading status
-    fun updateReadingStatus(id: Int, status: String): Boolean {
+    fun updateReadingStatus(
+        id: Int,
+        status: String,
+    ): Boolean {
         val book = findBook(id) ?: return false
 
         if (!ValidateInput.isValidReadingStatus(status)) {
             return false
         }
 
-        book.readingStatus = ValidateInput.readingStatuses.first {
-            it.equals(status, ignoreCase = true)
-        }
+        book.readingStatus =
+            ValidateInput.readingStatuses.first {
+                it.equals(status, ignoreCase = true)
+            }
 
         return true
     }
 
     // Rate a book
-    fun rateBook(id: Int, rating: Int): Boolean {
+    fun rateBook(
+        id: Int,
+        rating: Int,
+    ): Boolean {
         val book = findBook(id) ?: return false
 
         if (!ValidateInput.isValidRating(rating)) {
@@ -116,20 +115,15 @@ class BookService {
     }
 
     // List favourite books
-    fun listFavourites(): List<Book> {
-        return books.filter { it.isFavourite }
-    }
+    fun listFavourites(): List<Book> = books.filter { it.isFavourite }
 
     // Recommend an unread book
-    fun recommendBook(): Book? {
-        return filterByStatus("To Read").randomOrNull()
-    }
+    fun recommendBook(): Book? = filterByStatus("To Read").randomOrNull()
+
     fun loadBooks(savedBooks: List<Book>) {
         books.clear()
         books.addAll(savedBooks)
 
         nextId = (books.maxOfOrNull { it.id } ?: 0) + 1
     }
-
-
-    }
+}

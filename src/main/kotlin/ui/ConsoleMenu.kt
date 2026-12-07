@@ -1,19 +1,18 @@
 package ui
 
-import models.Book
-import services.BookService
-import services.AuthorService
-import services.BookAuthorService
-import utils.UserInput
 import models.Author
-import services.ReportService
-import utils.ValidateInput
+import models.Book
 import models.LibraryData
 import persistence.JSONSerializer
+import services.AuthorService
+import services.BookAuthorService
+import services.BookService
+import services.ReportService
+import utils.UserInput
+import utils.ValidateInput
 import java.io.File
 
 class ConsoleMenu {
-
     private val books = BookService()
     private val authors = AuthorService()
     private val links = BookAuthorService(books, authors)
@@ -22,7 +21,8 @@ class ConsoleMenu {
 
     fun run() {
         do {
-            println("""
+            println(
+                """
                 ==============================
                          BOOKSHELF
                    Personal Library Manager
@@ -38,7 +38,8 @@ class ConsoleMenu {
                 9. Load Library
                 0. Exit
                 ==============================
-            """.trimIndent())
+                """.trimIndent(),
+            )
 
             val option = UserInput.readInt("Enter option: ")
 
@@ -60,7 +61,8 @@ class ConsoleMenu {
 
     private fun bookMenu() {
         do {
-            println("""
+            println(
+                """
                 ===== MANAGE BOOKS =====
                 1. Add Book
                 2. List Books
@@ -69,7 +71,8 @@ class ConsoleMenu {
                 5. Update Reading Status
                 6.Rate Book
                 0. Back
-            """.trimIndent())
+                """.trimIndent(),
+            )
 
             val option = UserInput.readInt("Enter option: ")
 
@@ -107,7 +110,7 @@ class ConsoleMenu {
             title = title,
             genre = genre,
             publicationYear = year,
-            pageCount = pages
+            pageCount = pages,
         )
     }
 
@@ -164,19 +167,20 @@ class ConsoleMenu {
         } else {
             println("Deletion cancelled.")
         }
-
-
     }
+
     private fun authorMenu() {
         do {
-            println("""
-            ===== MANAGE AUTHORS =====
-            1. Add Author
-            2. List Authors
-            3. Update Author
-            4. Delete Author
-            0. Back
-        """.trimIndent())
+            println(
+                """
+                ===== MANAGE AUTHORS =====
+                1. Add Author
+                2. List Authors
+                3. Update Author
+                4. Delete Author
+                0. Back
+                """.trimIndent(),
+            )
 
             val option = UserInput.readInt("Enter option: ")
 
@@ -201,7 +205,7 @@ class ConsoleMenu {
             name = name,
             nationality = nationality,
             birthYear = birthYear,
-            biography = biography
+            biography = biography,
         )
     }
 
@@ -262,14 +266,16 @@ class ConsoleMenu {
 
     private fun relationshipMenu() {
         do {
-            println("""
-            ===== BOOK-AUTHOR LINKS =====
-            1. Assign Author to Book
-            2. Remove Author from Book
-            3. View Authors of a Book
-            4. View Books by an Author
-            0. Back
-        """.trimIndent())
+            println(
+                """
+                ===== BOOK-AUTHOR LINKS =====
+                1. Assign Author to Book
+                2. Remove Author from Book
+                3. View Authors of a Book
+                4. View Books by an Author
+                0. Back
+                """.trimIndent(),
+            )
 
             val option = UserInput.readInt("Enter option: ")
 
@@ -286,7 +292,8 @@ class ConsoleMenu {
 
     private fun assignAuthor() {
         if (books.numberOfBooks() == 0 ||
-            authors.numberOfAuthors() == 0) {
+            authors.numberOfAuthors() == 0
+        ) {
             println("Add a book and an author first.")
             return
         }
@@ -357,16 +364,19 @@ class ConsoleMenu {
             }
         }
     }
+
     private fun searchMenu() {
         do {
-            println("""
-            ===== SEARCH AND FILTER =====
-            1. Search Books by Title
-            2. Search Authors by Name
-            3. Filter Books by Genre
-            4. Filter Books by Reading Status
-            0. Back
-        """.trimIndent())
+            println(
+                """
+                ===== SEARCH AND FILTER =====
+                1. Search Books by Title
+                2. Search Authors by Name
+                3. Filter Books by Genre
+                4. Filter Books by Reading Status
+                0. Back
+                """.trimIndent(),
+            )
 
             val option = UserInput.readInt("Enter option: ")
 
@@ -415,6 +425,7 @@ class ConsoleMenu {
             }
         }
     }
+
     private fun updateReadingStatus() {
         listBooks()
         val id = UserInput.readInt("Enter book ID: ")
@@ -444,12 +455,14 @@ class ConsoleMenu {
 
     private fun favouritesMenu() {
         do {
-            println("""
-            ===== FAVOURITE BOOKS =====
-            1. View Favourites
-            2. Add or Remove Favourite
-            0. Back
-        """.trimIndent())
+            println(
+                """
+                ===== FAVOURITE BOOKS =====
+                1. View Favourites
+                2. Add or Remove Favourite
+                0. Back
+                """.trimIndent(),
+            )
 
             val option = UserInput.readInt("Enter option: ")
 
@@ -472,6 +485,7 @@ class ConsoleMenu {
             }
         } while (option != 0)
     }
+
     private fun recommendBook() {
         val book = books.recommendBook()
 
@@ -509,15 +523,15 @@ class ConsoleMenu {
 
     private fun saveLibrary() {
         try {
-            val data = LibraryData(
-                books = books.listAllBooks(),
-                authors = authors.listAllAuthors(),
-                links = links.listAllLinks()
-            )
+            val data =
+                LibraryData(
+                    books = books.listAllBooks(),
+                    authors = authors.listAllAuthors(),
+                    links = links.listAllLinks(),
+                )
 
             serializer.write(data)
             println("Library saved successfully.")
-
         } catch (e: Exception) {
             println("Unable to save library: ${e.message}")
         }
@@ -532,11 +546,8 @@ class ConsoleMenu {
             links.loadLinks(data.links)
 
             println("Library loaded successfully.")
-
         } catch (e: Exception) {
             println("Unable to load library: ${e.message}")
         }
     }
-
-
 }

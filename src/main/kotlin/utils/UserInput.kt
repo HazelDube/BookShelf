@@ -1,7 +1,6 @@
 package utils
 
 object UserInput {
-
     fun readString(prompt: String): String {
         print(prompt)
         return readlnOrNull()?.trim() ?: ""

@@ -3,6 +3,7 @@ plugins {
     application
     jacoco
     id("org.jetbrains.dokka") version "2.3.0"
+    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
 }
 
 group = "ie.setu"
@@ -63,6 +64,6 @@ tasks.register("qualityCheck") {
     dependsOn(
         "test",
         "jacocoTestReport",
-        "dokkaGeneratePublicationHtml"
+        "dokkaGeneratePublicationHtml",
     )
 }

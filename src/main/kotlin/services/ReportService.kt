@@ -4,33 +4,22 @@ import models.Book
 
 class ReportService(
     private val bookService: BookService,
-    private val authorService: AuthorService
+    private val authorService: AuthorService,
 ) {
+    fun totalBooks(): Int = bookService.numberOfBooks()
 
-    fun totalBooks(): Int {
-        return bookService.numberOfBooks()
-    }
+    fun totalAuthors(): Int = authorService.numberOfAuthors()
 
-    fun totalAuthors(): Int {
-        return authorService.numberOfAuthors()
-    }
+    fun completedBooks(): Int = bookService.filterByStatus("Completed").size
 
-    fun completedBooks(): Int {
-        return bookService.filterByStatus("Completed").size
-    }
+    fun unreadBooks(): Int = bookService.filterByStatus("To Read").size
 
-    fun unreadBooks(): Int {
-        return bookService.filterByStatus("To Read").size
-    }
+    fun currentlyReading(): Int = bookService.filterByStatus("Reading").size
 
-    fun currentlyReading(): Int {
-        return bookService.filterByStatus("Reading").size
-    }
-
-    fun totalPagesRead(): Int {
-        return bookService.filterByStatus("Completed")
+    fun totalPagesRead(): Int =
+        bookService
+            .filterByStatus("Completed")
             .sumOf { it.pageCount }
-    }
 
     fun completionPercentage(): Double {
         if (totalBooks() == 0) {
@@ -41,8 +30,10 @@ class ReportService(
     }
 
     fun averageRating(): Double {
-        val ratedBooks = bookService.listAllBooks()
-            .filter { it.rating > 0 }
+        val ratedBooks =
+            bookService
+                .listAllBooks()
+                .filter { it.rating > 0 }
 
         if (ratedBooks.isEmpty()) {
             return 0.0
@@ -51,16 +42,16 @@ class ReportService(
         return ratedBooks.map { it.rating }.average()
     }
 
-    fun topRatedBooks(): List<Book> {
-        return bookService.listAllBooks()
+    fun topRatedBooks(): List<Book> =
+        bookService
+            .listAllBooks()
             .filter { it.rating > 0 }
             .sortedByDescending { it.rating }
             .take(5)
-    }
 
-    fun booksByGenre(): Map<String, Int> {
-        return bookService.listAllBooks()
+    fun booksByGenre(): Map<String, Int> =
+        bookService
+            .listAllBooks()
             .groupingBy { it.genre }
             .eachCount()
-    }
 }

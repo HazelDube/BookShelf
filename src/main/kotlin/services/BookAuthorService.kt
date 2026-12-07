@@ -1,18 +1,20 @@
 package services
 
-import models.Book
 import models.Author
+import models.Book
 import models.BookAuthor
 
 class BookAuthorService(
     private val bookService: BookService,
-    private val authorService: AuthorService
+    private val authorService: AuthorService,
 ) {
-
     private val links = ArrayList<BookAuthor>()
 
     // Link a book to an author
-    fun addLink(bookId: Int, authorId: Int): Boolean {
+    fun addLink(
+        bookId: Int,
+        authorId: Int,
+    ): Boolean {
         if (bookService.findBook(bookId) == null) {
             return false
         }
@@ -31,26 +33,25 @@ class BookAuthorService(
     }
 
     // Remove a relationship
-    fun removeLink(bookId: Int, authorId: Int): Boolean {
-        return links.remove(BookAuthor(bookId, authorId))
-    }
+    fun removeLink(
+        bookId: Int,
+        authorId: Int,
+    ): Boolean = links.remove(BookAuthor(bookId, authorId))
 
     // List all relationships
-    fun listAllLinks(): List<BookAuthor> {
-        return links.toList()
-    }
+    fun listAllLinks(): List<BookAuthor> = links.toList()
 
     // Find all authors of a book
-    fun authorsForBook(bookId: Int): List<Author> {
-        return links.filter { it.bookId == bookId }
+    fun authorsForBook(bookId: Int): List<Author> =
+        links
+            .filter { it.bookId == bookId }
             .mapNotNull { authorService.findAuthor(it.authorId) }
-    }
 
     // Find all books by an author
-    fun booksForAuthor(authorId: Int): List<Book> {
-        return links.filter { it.authorId == authorId }
+    fun booksForAuthor(authorId: Int): List<Book> =
+        links
+            .filter { it.authorId == authorId }
             .mapNotNull { bookService.findBook(it.bookId) }
-    }
 
     // Remove links belonging to a deleted book
     fun removeLinksForBook(bookId: Int) {
