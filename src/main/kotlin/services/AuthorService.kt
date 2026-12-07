@@ -50,4 +50,11 @@ fun deleteAuthor(id: Int): Boolean {
     val author = findAuthor(id) ?: return false
     return authors.remove(author)
 }
+
+    // Search authors by name
+    fun searchByName(name: String): List<Author> {
+        return authors.filter {
+            it.name.contains(name, ignoreCase = true)
+        }
+    }
 }
