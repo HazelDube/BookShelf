@@ -4,6 +4,10 @@ import models.Author
 import models.Book
 import models.BookAuthor
 
+/**
+ * Manages relationships between books and authors.
+ */
+
 class BookAuthorService(
     private val bookService: BookService,
     private val authorService: AuthorService,

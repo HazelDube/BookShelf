@@ -1,5 +1,8 @@
 package persistence
 
+/**
+ * Defines the functions used to save and load data.
+ */
 interface Serializer {
     fun write(obj: Any?)
 

@@ -3,6 +3,11 @@ package services
 import models.Book
 import utils.ValidateInput
 
+/**
+ * Manages books, including adding, updating, deleting,
+ * searching and filtering books.
+ */
+
 class BookService {
     private val books = ArrayList<Book>()
     private var nextId = 1

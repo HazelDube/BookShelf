@@ -2,6 +2,10 @@ package services
 
 import models.Book
 
+/**
+ * Generates reports and statistics about the library.
+ */
+
 class ReportService(
     private val bookService: BookService,
     private val authorService: AuthorService,

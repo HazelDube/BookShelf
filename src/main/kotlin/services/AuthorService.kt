@@ -2,6 +2,10 @@ package services
 
 import models.Author
 
+/**
+ * Manages author information in the library.
+ */
+
 class AuthorService {
     private val authors = ArrayList<Author>()
     private var nextId = 1
