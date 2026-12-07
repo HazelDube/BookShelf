@@ -38,7 +38,7 @@ This creates a many-to-many relationship, meaning a book can have multiple autho
 | persistence | Saves and loads data |
 | utils | Handles user input and validation |
 | ui | Displays the console menus |
-
+| v0.4.1 | Improved unit testing and code coverage |
 Main.kt is used to start the application.
 
 The test folder contains the unit tests for the project.
@@ -155,14 +155,7 @@ The data is saved in a file called library.json. This allows users to load their
 | v0.3.0 | JSON saving and loading |
 | v0.4.0 | Gradle tools and GitHub Actions |
 
-## Future Improvements
 
-If I had more time, I would like to add:
-
-- Reading goals.
-- Book borrowing and lending.
-- Search books using ISBN.
-- A graphical user interface.
 
 ## What I Learned
 
@@ -174,4 +167,4 @@ I also learned how to manage relationships between different data models, organi
 
 Lecture notes and sample projects were used as learning resources.
 
-AI assistance was used for testing, debugging, documentation and code development.
+AI assistance was used for testing, debugging, documentation.
