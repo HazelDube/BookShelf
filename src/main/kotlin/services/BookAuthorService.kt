@@ -61,4 +61,12 @@ class BookAuthorService(
     fun removeLinksForAuthor(authorId: Int) {
         links.removeAll { it.authorId == authorId }
     }
+
+    fun loadLinks(savedLinks: List<BookAuthor>) {
+        links.clear()
+
+        savedLinks.forEach {
+            addLink(it.bookId, it.authorId)
+        }
+    }
 }
