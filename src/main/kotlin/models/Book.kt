@@ -6,7 +6,7 @@ data class Book(
     var genre: String = "",
     var publicationYear: String = "",
     var pageCount: Int = 0,
-    var readingStatus: String = " To Read",
+    var readingStatus: String = "To Read",
     var rating: Int = 0,
     var isFavourite: Boolean = false
 )
