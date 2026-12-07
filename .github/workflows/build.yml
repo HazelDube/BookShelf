@@ -31,12 +31,13 @@ jobs:
 
       - name: Build application
         run: ./gradlew clean build
-               - name: Archive Jar with Dependencies
-               uses: actions/upload-artifact@v4
-               with:
-                 name: Jar with Dependencies
-                 path: build/libs/BookShelf.jar
-                 if-no-files-found: error
+
+      - name: Archive Jar with Dependencies
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jar with Dependencies
+          path: build/libs/BookShelf.jar
+          if-no-files-found: error
 
       - name: Generate code coverage
         run: ./gradlew jacocoTestReport
@@ -49,6 +50,7 @@ jobs:
 
       - name: Run quality checks
         run: ./gradlew qualityCheck
+
       - name: Check Kotlin code style
         run: ./gradlew ktlintCheck
 
@@ -58,4 +60,4 @@ jobs:
           name: bookshelf-reports
           path: |
             build/reports/
-            build/dokka/
+            build/dokka//.'/'.
