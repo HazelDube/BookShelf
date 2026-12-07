@@ -1,0 +1,53 @@
+package services
+
+import models.Author
+
+class AuthorService {
+    private val authors = ArrayList<Author>()
+    private var nextId = 1
+
+
+    // Add a new author
+    fun addAuthor(author: Author) : Boolean {
+        if (author.name.isBlank()) {
+            return false
+    }
+
+    author.id = nextId ++
+    return authors.add(author)
+}
+
+//return the number of authors
+fun numberOfAuthors(): Int {
+    return authors.size
+}
+
+//list all authors
+fun listAllAuthors(): List<Author> {
+    return authors.toList()
+}
+
+//Find an Author by ID
+fun findAuthor(id: Int): Author? {
+    return authors.find { it.id == id }
+}
+
+//update an existing author
+fun updateAuthor(id: Int, updatedAuthor: Author): Boolean {
+    val author = findAuthor(id) ?: return false
+    if(updatedAuthor.name.isBlank())  {
+        return false
+    }
+    author.name = updatedAuthor.name
+    author.nationality = updatedAuthor.nationality
+    author.birthYear = updatedAuthor.birthYear
+    author.biography = updatedAuthor.biography
+
+    return true
+}
+//Delete an author
+fun deleteAuthor(id: Int): Boolean {
+    val author = findAuthor(id) ?: return false
+    return authors.remove(author)
+}
+}
