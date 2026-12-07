@@ -80,4 +80,75 @@ class ReportServiceTest {
     fun emptyLibraryAverageRating() {
         assertEquals(0.0, reports.averageRating())
     }
+
+    @Test
+    fun countUnreadBooks() {
+        books.addBook(Book(title = "The Hobbit", readingStatus = "To Read"))
+        books.addBook(Book(title = "Dracula", readingStatus = "Completed"))
+
+        assertEquals(1, reports.unreadBooks())
+    }
+
+    @Test
+    fun countCurrentlyReadingBooks() {
+        books.addBook(Book(title = "The Hobbit", readingStatus = "Reading"))
+        books.addBook(Book(title = "Dracula", readingStatus = "Completed"))
+
+        assertEquals(1, reports.currentlyReading())
+    }
+
+    @Test
+    fun countBooksByGenre() {
+        books.addBook(Book(title = "The Hobbit", genre = "Fantasy"))
+        books.addBook(Book(title = "Harry Potter", genre = "Fantasy"))
+        books.addBook(Book(title = "Dracula", genre = "Horror"))
+
+        assertEquals(2, reports.booksByGenre()["Fantasy"])
+        assertEquals(1, reports.booksByGenre()["Horror"])
+    }
+
+    @Test
+    fun displayTopRatedBooks() {
+        books.addBook(Book(title = "Book One", rating = 3))
+        books.addBook(Book(title = "Book Two", rating = 5))
+        books.addBook(Book(title = "Book Three", rating = 4))
+
+        assertEquals(
+            listOf("Book Two", "Book Three", "Book One"),
+            reports.topRatedBooks().map { it.title },
+        )
+    }
+
+    @Test
+    fun averageRatingIgnoresUnratedBooks() {
+        books.addBook(Book(title = "Book One", rating = 5))
+        books.addBook(Book(title = "Book Two", rating = 3))
+        books.addBook(Book(title = "Book Three", rating = 0))
+
+        assertEquals(4.0, reports.averageRating())
+    }
+
+    @Test
+    fun onlyCompletedBooksCountTowardsPagesRead() {
+        books.addBook(
+            Book(title = "The Hobbit", pageCount = 310, readingStatus = "Completed"),
+        )
+        books.addBook(
+            Book(title = "Dracula", pageCount = 200, readingStatus = "Reading"),
+        )
+
+        assertEquals(310, reports.totalPagesRead())
+    }
+
+    @Test
+    fun emptyLibraryReports() {
+        assertEquals(0, reports.totalBooks())
+        assertEquals(0, reports.totalAuthors())
+        assertEquals(0, reports.unreadBooks())
+        assertEquals(0, reports.completedBooks())
+        assertEquals(0, reports.currentlyReading())
+        assertEquals(0, reports.totalPagesRead())
+        assertEquals(0, reports.topRatedBooks().size)
+        assertEquals(0, reports.booksByGenre().size)
+    }
 }
