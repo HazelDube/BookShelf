@@ -4,6 +4,9 @@ import tools.jackson.databind.json.JsonMapper
 import tools.jackson.module.kotlin.kotlinModule
 import java.io.File
 
+/**
+ * Saves and loads library data using JSON.
+ */
 class JSONSerializer(
     private val file: File,
 ) : Serializer {

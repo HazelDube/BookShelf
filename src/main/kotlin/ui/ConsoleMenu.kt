@@ -12,6 +12,9 @@ import utils.UserInput
 import utils.ValidateInput
 import java.io.File
 
+/**
+ * Displays the application menus and handles user choices.
+ */
 class ConsoleMenu {
     private val books = BookService()
     private val authors = AuthorService()

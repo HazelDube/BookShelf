@@ -2,6 +2,10 @@ package utils
 
 import java.time.Year
 
+/**
+ * Checks whether user input is valid.
+ */
+
 object ValidateInput {
     val readingStatuses = setOf("To Read", "Reading", "Completed")
 

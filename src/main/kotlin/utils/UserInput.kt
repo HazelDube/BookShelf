@@ -1,5 +1,8 @@
 package utils
 
+/**
+ * Handles input entered by the user.
+ */
 object UserInput {
     fun readString(prompt: String): String {
         print(prompt)

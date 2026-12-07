@@ -1,5 +1,8 @@
 package models
 
+/**
+ * Stores information about a book in the library.
+ */
 data class Book(
     var id: Int = 0,
     var title: String = "",
