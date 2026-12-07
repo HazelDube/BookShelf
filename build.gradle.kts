@@ -33,11 +33,11 @@ tasks.named<JavaExec>("run") {
 
 tasks.test {
     useJUnitPlatform()
-    finalizedBy(tasks.jacocoTestReport)
+    finalizedBy("jacocoTestReport")
 }
 
 tasks.jacocoTestReport {
-    dependsOn(tasks.test)
+    dependsOn("test")
 
     reports {
         html.required.set(true)
@@ -66,4 +66,22 @@ tasks.register("qualityCheck") {
         "jacocoTestReport",
         "dokkaGeneratePublicationHtml",
     )
+}
+
+tasks.jar {
+    manifest {
+        attributes("Main-Class" to "MainKt")
+    }
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    from({
+        configurations.runtimeClasspath.get().map {
+            if (it.isDirectory) it else zipTree(it)
+        }
+    })
+
+    exclude("META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
+
+    archiveFileName.set("BookShelf.jar")
 }
